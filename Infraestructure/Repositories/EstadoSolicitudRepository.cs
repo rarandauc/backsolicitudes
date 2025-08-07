@@ -17,15 +17,13 @@ public class EstadoSolicitudRepository : BaseRepository<EstadoSolicitudEntity, i
     public async Task<IEnumerable<EstadoSolicitudEntity>> GetActivosAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .Where(e => e.Activo)
-            .OrderBy(e => e.Orden)
+            .Where(e => e.Activo)           
             .ToListAsync(cancellationToken);
     }
 
     public async Task<IEnumerable<EstadoSolicitudEntity>> GetOrdenadosAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet
-            .OrderBy(e => e.Orden)
-            .ToListAsync(cancellationToken);
+             .ToListAsync(cancellationToken);
     }
 }

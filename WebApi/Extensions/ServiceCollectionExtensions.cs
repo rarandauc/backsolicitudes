@@ -1,8 +1,5 @@
 ﻿using Application.Common.Interfaces.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using System.Text;
 using webApi.Services;
 
 namespace SolicitudesInternas.WebApi.Extensions;
@@ -10,8 +7,7 @@ namespace SolicitudesInternas.WebApi.Extensions;
 public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddWebApiServices(this IServiceCollection services)
-    {
-        // CORS
+    {        
         services.AddCors(options =>
         {
             options.AddPolicy("AllowSpecificOrigins", policy =>
@@ -21,33 +17,9 @@ public static class ServiceCollectionExtensions
                       .AllowAnyMethod()
                       .AllowCredentials();
             });
-        });
+        });      
 
-        // Authentication & Authorization
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                var key = Encoding.UTF8.GetBytes("your-super-secret-key-that-is-at-least-32-characters-long");
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ValidateIssuerSigningKey = true,
-                    ValidIssuer = "SolicitudesInternas",
-                    ValidAudience = "SolicitudesInternas",
-                    IssuerSigningKey = new SymmetricSecurityKey(key),
-                    ClockSkew = TimeSpan.Zero
-                };
-            });
-
-        services.AddAuthorization(options =>
-        {
-            options.AddPolicy("RequireAdministratorRole", policy => policy.RequireRole("Administrator"));
-            options.AddPolicy("RequireApproverRole", policy => policy.RequireRole("Approver", "Administrator"));
-        });
-
-        // Swagger
+ 
         services.AddSwaggerGen(c =>
         {
             c.SwaggerDoc("v1", new OpenApiInfo
@@ -57,12 +29,11 @@ public static class ServiceCollectionExtensions
                 Description = "API para gestión de solicitudes internas de la empresa",
                 Contact = new OpenApiContact
                 {
-                    Name = "Equipo de Desarrollo",
-                    Email = "desarrollo@empresa.com"
+                    Name = "Rodrigo Aranda",
+                    Email = "rodrigoarandaf@gmail.com"
                 }
             });
-
-            // Configuración JWT para Swagger
+           
             c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
                 Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
@@ -86,8 +57,7 @@ public static class ServiceCollectionExtensions
                     Array.Empty<string>()
                 }
             });
-
-            // Incluir comentarios XML
+     
             var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
             var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
             if (File.Exists(xmlPath))
@@ -99,11 +69,6 @@ public static class ServiceCollectionExtensions
         
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddHttpContextAccessor();
-
-        
-        //services.AddHealthChecks()
-        //    .AddDbContextCheck<ApplicationDbContext>();
-
         return services;
     }
 }

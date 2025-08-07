@@ -6,10 +6,8 @@ namespace Application.Common.Mappings;
 public class MappingProfile : Profile
 {
     public MappingProfile()
-    {
-        
-        CreateMap<Usuario, UsuarioDto>()
-            .ForMember(dest => dest.NombreJefe, opt => opt.MapFrom(src => src.JefeInmediato != null ? src.JefeInmediato.NombreCompleto : null));
+    {       
+      
         CreateMap<Usuario, UsuarioSummaryDto>()
             .ForMember(dest => dest.NombreCompleto, opt => opt.MapFrom(src => src.NombreCompleto));        
         CreateMap<TipoSolicitud, TipoSolicitudDto>();        

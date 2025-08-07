@@ -21,16 +21,15 @@ public class TipoSolicitud : BaseAuditableEntity<int>
         string? descripcion = null,
         string? jsonSchema = null,
         bool requiereAprobacion = true,
-        int diasMaximosRespuesta = 5,
-        int usuarioCreacion = 0)
+        int diasMaximosRespuesta = 5
+        )
     {
         Codigo = ValidarCodigo(codigo);
         Nombre = ValidarNombre(nombre);
         Descripcion = descripcion;
         JsonSchema = ValidarJsonSchema(jsonSchema);
         RequiereAprobacion = requiereAprobacion;
-        DiasMaximosRespuesta = ValidarDiasMaximos(diasMaximosRespuesta);
-        UsuarioCreacion = usuarioCreacion;
+        DiasMaximosRespuesta = ValidarDiasMaximos(diasMaximosRespuesta);        
     }
 
     public void ActualizarInformacion(
@@ -38,15 +37,13 @@ public class TipoSolicitud : BaseAuditableEntity<int>
         string? descripcion,
         string? jsonSchema,
         bool requiereAprobacion,
-        int diasMaximosRespuesta,
-        int usuarioModificacion)
+        int diasMaximosRespuesta)
     {
         Nombre = ValidarNombre(nombre);
         Descripcion = descripcion;
         JsonSchema = ValidarJsonSchema(jsonSchema);
         RequiereAprobacion = requiereAprobacion;
-        DiasMaximosRespuesta = ValidarDiasMaximos(diasMaximosRespuesta);
-        UsuarioModificacion = usuarioModificacion;
+        DiasMaximosRespuesta = ValidarDiasMaximos(diasMaximosRespuesta);        
         FechaModificacion = DateTime.UtcNow;
     }
 

@@ -4,6 +4,7 @@ using Application.Features.Solicitudes.Commands.AprobarSolicitud;
 using Application.Features.Solicitudes.Commands.CrearSolicitud;
 using Application.Features.Solicitudes.Queries.ObtenerSolicitudes;
 using Domain.Enums;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +12,11 @@ namespace webApi.Controllers;
 [Authorize]
 public class SolicitudesController : BaseApiController
 {
+
+
+    public SolicitudesController() : base() { }
+
+    public SolicitudesController(ISender mediator) : base(mediator) { }
     /// <summary>
     /// Obtiene una lista paginada de solicitudes con filtros opcionales
     /// </summary>

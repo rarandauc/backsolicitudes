@@ -38,7 +38,7 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.Property(e => e.Cargo)
             .HasMaxLength(100);
 
-        builder.Property(e => e.JefeInmediatoId);
+        builder.Property(e => e.JefeInmediato);
 
         builder.Property(e => e.Activo)
             .HasDefaultValue(true);
@@ -60,11 +60,11 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
             .HasDatabaseName("UQ_Usuarios_Email");
 
         // Relaciones
-        builder.HasOne(e => e.JefeInmediato)
-            .WithMany(e => e.Subordinados)
-            .HasForeignKey(e => e.JefeInmediatoId)
-            .HasConstraintName("FK_Usuarios_JefeInmediato")
-            .OnDelete(DeleteBehavior.Restrict);
+        //builder.HasOne(e => e.JefeInmediato)
+        //    .WithMany(e => e.Subordinados)
+        //    .HasForeignKey(e => e.JefeInmediatoId)
+        //    .HasConstraintName("FK_Usuarios_JefeInmediato")
+        //    .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(e => e.SolicitudesCreadas)
             .WithOne(s => s.UsuarioSolicitante)

@@ -10,10 +10,10 @@ public class Usuario : BaseEntity<int>
     public string Apellido { get; private set; } = string.Empty;
     public string? Departamento { get; private set; }
     public string? Cargo { get; private set; }
-    public int? JefeInmediatoId { get; private set; }
+    public int? JefeInmediato { get; private set; }
 
    
-    public virtual Usuario? JefeInmediato { get; private set; }
+   
     public virtual ICollection<Usuario> Subordinados { get; private set; } = new List<Usuario>();
     public virtual ICollection<Solicitud> SolicitudesCreadas { get; private set; } = new List<Solicitud>();
     public virtual ICollection<Solicitud> SolicitudesAprobadas { get; private set; } = new List<Solicitud>();
@@ -27,7 +27,7 @@ public class Usuario : BaseEntity<int>
         string apellido,
         string? departamento = null,
         string? cargo = null,
-        int? jefeInmediatoId = null)
+        int? jefeInmediato = null)
     {
         NombreUsuario = ValidarNombreUsuario(nombreUsuario);
         Email = email ?? throw new ArgumentNullException(nameof(email));
@@ -35,7 +35,7 @@ public class Usuario : BaseEntity<int>
         Apellido = ValidarApellido(apellido);
         Departamento = departamento;
         Cargo = cargo;
-        JefeInmediatoId = jefeInmediatoId;
+        JefeInmediato = jefeInmediato;
     }
 
     public void ActualizarInformacion(
@@ -56,7 +56,7 @@ public class Usuario : BaseEntity<int>
         if (jefeInmediatoId == Id)
             throw new InvalidOperationException("Un usuario no puede ser su propio jefe");
 
-        JefeInmediatoId = jefeInmediatoId;
+        JefeInmediato = jefeInmediatoId;
         FechaModificacion = DateTime.UtcNow;
     }
 

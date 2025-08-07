@@ -46,7 +46,7 @@ public class TipoSolicitudConfiguration : IEntityTypeConfiguration<TipoSolicitud
         builder.Property(e => e.UsuarioCreacion)
             .IsRequired();
 
-        builder.Property(e => e.UsuarioModificacion);
+     
 
         
         builder.HasIndex(e => e.Codigo)

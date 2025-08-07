@@ -6,8 +6,6 @@ public class EstadoSolicitudEntity : BaseEntity<int>
     public string Codigo { get; private set; } = string.Empty;
     public string Nombre { get; private set; } = string.Empty;
     public string? Descripcion { get; private set; }
-    public string? Color { get; private set; }
-    public int Orden { get; private set; }
 
     public virtual ICollection<Solicitud> Solicitudes { get; private set; } = new List<Solicitud>();
 
@@ -16,24 +14,18 @@ public class EstadoSolicitudEntity : BaseEntity<int>
     public EstadoSolicitudEntity(
         string codigo,
         string nombre,
-        string? descripcion = null,
-        string? color = null,
-        int orden = 0)
+        string? descripcion = null)
+
     {
         Codigo = ValidarCodigo(codigo);
         Nombre = ValidarNombre(nombre);
         Descripcion = descripcion;
-        Color = ValidarColor(color);
-        Orden = orden;
     }
 
     public void ActualizarInformacion(string nombre, string? descripcion, string? color, int orden)
     {
         Nombre = ValidarNombre(nombre);
-        Descripcion = descripcion;
-        Color = ValidarColor(color);
-        Orden = orden;
-        FechaModificacion = DateTime.UtcNow;
+        Descripcion = descripcion;       
     }
 
     private static string ValidarCodigo(string codigo)
@@ -58,13 +50,5 @@ public class EstadoSolicitudEntity : BaseEntity<int>
         return nombre.Trim();
     }
 
-    private static string? ValidarColor(string? color)
-    {
-        if (color is null) return null;
 
-        if (!color.StartsWith('#') || color.Length != 7)
-            throw new ArgumentException("El color debe tener formato hexadecimal (#RRGGBB)", nameof(color));
-
-        return color.ToUpperInvariant();
-    }
 }

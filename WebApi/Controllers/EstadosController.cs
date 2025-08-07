@@ -15,7 +15,7 @@ public class EstadosController : BaseApiController
     [ProducesResponseType(typeof(IEnumerable<EstadoSolicitudDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<EstadoSolicitudDto>>> GetEstados()
     {
-        // Implementar query para obtener estados
+        //pendiente
         return Ok(new List<EstadoSolicitudDto>());
     }
 }

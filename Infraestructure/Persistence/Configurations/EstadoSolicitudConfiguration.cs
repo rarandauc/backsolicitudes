@@ -23,12 +23,6 @@ public class EstadoSolicitudConfiguration : IEntityTypeConfiguration<EstadoSolic
         builder.Property(e => e.Descripcion)
             .HasMaxLength(255);
 
-        builder.Property(e => e.Color)
-            .HasMaxLength(7);
-
-        builder.Property(e => e.Orden)
-            .HasDefaultValue(0);
-
         builder.Property(e => e.Activo)
             .HasDefaultValue(true);
 

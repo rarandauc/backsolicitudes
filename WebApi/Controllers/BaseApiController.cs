@@ -11,7 +11,16 @@ namespace webApi.Controllers;
 public abstract class BaseApiController : ControllerBase
 {
     private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
+
+    protected BaseApiController() { }
+
+    protected BaseApiController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    public ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
+       
 
     protected ActionResult<T> HandleResult<T>(Result<T> result)
     {

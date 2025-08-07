@@ -32,14 +32,7 @@ public class UsuarioRepository : BaseRepository<Usuario, int>, IUsuarioRepositor
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<IEnumerable<Usuario>> GetSubordinadosAsync(int jefeId, CancellationToken cancellationToken = default)
-    {
-        return await _dbSet
-            .Where(u => u.JefeInmediatoId == jefeId && u.Activo)
-            .OrderBy(u => u.Nombre)
-            .ThenBy(u => u.Apellido)
-            .ToListAsync(cancellationToken);
-    }
+
 
     public async Task<bool> ExistsNombreUsuarioAsync(string nombreUsuario, int? excludeId = null, CancellationToken cancellationToken = default)
     {
